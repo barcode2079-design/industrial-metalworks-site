@@ -63,6 +63,17 @@ h1 span{color:var(--lime)}
 .art .dash{fill:none;stroke:#9dc1c4;stroke-width:.8;stroke-dasharray:3 4;opacity:.65}
 .art .dim{fill:none;stroke:#c9ed58;stroke-width:.7;opacity:.8}
 .art text{fill:#b8d5d5;font:7px Arial,sans-serif;letter-spacing:.12em}
+.art svg .ground{fill:rgba(104,152,159,.09);stroke:rgba(160,205,207,.34);stroke-width:.7}
+.art svg .volume{fill:#263e47;stroke:#9fc4c7;stroke-width:.8;opacity:0;animation:volume-in .48s ease-out calc(var(--start,0s) + .08s) both}
+.art svg .volume-light{fill:#34525b;stroke:#a9ced0;stroke-width:.8;opacity:0;animation:volume-in .46s ease-out calc(var(--start,0s) + .12s) both}
+.art svg .trace path,.art svg .fine path,.art svg .accent-line path,.art svg .measure path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;animation-name:blueprint-draw;animation-timing-function:cubic-bezier(.2,.68,.22,1);animation-fill-mode:forwards}
+.art svg .trace path{stroke:#bddedf;stroke-width:1.15;animation-duration:.92s;animation-delay:calc(var(--start,0s) + .2s)}
+.art svg .fine path{stroke:#789ea4;stroke-width:.72;animation-duration:.72s;animation-delay:calc(var(--start,0s) + .58s)}
+.art svg .accent-line path{stroke:#c9ed58;stroke-width:1.05;animation-duration:.65s;animation-delay:calc(var(--start,0s) + .94s)}
+.art svg .measure path{stroke:#c9ed58;stroke-width:.68;opacity:0;animation-name:measure-draw;animation-duration:.55s;animation-delay:calc(var(--start,0s) + 1.22s)}
+.art svg .annotation{opacity:0;animation:label-in .35s ease calc(var(--start,0s) + 1.48s) forwards}
+.tile{--start:0s;animation:tile-in .46s ease-out var(--start) both}
+.tile:nth-child(2){--start:.12s}.tile:nth-child(3){--start:.24s}.tile:nth-child(4){--start:.36s}
 .tile-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid rgba(188,216,220,.13);padding:12px 14px 13px}
 .tile-title{font-size:11px;line-height:1.3;color:#f2f4ef;font-weight:600}
 .tile-num{font-size:8px;color:var(--lime);letter-spacing:.16em}
@@ -70,6 +81,11 @@ h1 span{color:var(--lime)}
 .tile[open] .tile-mark{transform:rotate(45deg)}
 .tile-detail{padding:0 14px 14px;color:#bac8ca;font-size:10px;line-height:1.55;animation:reveal .18s ease-out}
 @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tile-in{from{opacity:0}to{opacity:1}}
+@keyframes volume-in{from{opacity:0}to{opacity:1}}
+@keyframes blueprint-draw{to{stroke-dashoffset:0}}
+@keyframes measure-draw{to{stroke-dashoffset:0;opacity:.86}}
+@keyframes label-in{to{opacity:1}}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);position:relative;z-index:2}
 .proof-item{display:flex;gap:13px;align-items:center;padding:17px 18px 18px 0;min-height:67px}
 .proof-item+.proof-item{border-left:1px solid var(--line);padding-left:22px}
@@ -93,7 +109,7 @@ h1 span{color:var(--lime)}
 @media(max-width:1050px){.wrap{width:calc(100% - 48px)}.nav{gap:16px}.nav a{font-size:9px}.main{grid-template-columns:minmax(290px,.82fr) minmax(460px,1.18fr);gap:32px}.proof-item{padding-right:10px}.proof-item+.proof-item{padding-left:14px}}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.topbar{height:70px}.nav{display:none}.brand-symbol{width:35px;height:35px}.top-cta{font-size:8px;padding:10px 11px}.main{display:flex;flex-direction:column;align-items:stretch;gap:27px;padding:42px 0 24px;min-height:auto}.intro{max-width:620px}.eyebrow{font-size:8px}h1{font-size:clamp(41px,9.4vw,64px);margin:19px 0 15px;max-width:640px}.lead{font-size:13px;max-width:560px}.actions{margin-top:21px}.points{margin-top:24px;padding-top:14px;gap:12px}.point{font-size:8px}.section-head{margin-bottom:10px}.art{height:clamp(100px,23vw,150px)}.tile-foot{padding:10px 11px}.tile-title{font-size:10px}.tile-detail{padding:0 11px 12px;font-size:9px}.proof{grid-template-columns:repeat(3,1fr)}.proof-item{gap:8px;min-height:60px;padding:12px 8px 13px 0}.proof-item+.proof-item{padding-left:10px}.proof-icon{width:18px;height:18px}.proof-item b{font-size:9px}.proof-item small{font-size:7px;line-height:1.35}}
 @media(max-width:420px){.wrap{width:calc(100% - 28px)}.main{padding-top:32px;gap:23px}.brand-copy{font-size:10px}.brand-copy small{font-size:7px}.top-cta{padding:9px 8px;gap:7px}.top-cta span{display:none}h1{font-size:42px}.lead{font-size:12px;line-height:1.6}.actions{gap:14px}.primary{padding:13px 13px;font-size:8px;gap:10px}.quiet-link{font-size:8px}.points{gap:10px}.section-head span{font-size:7px}.grid{gap:8px}.art{height:103px;padding:5px 7px 0}.tile-foot{padding:9px 8px}.tile-title{font-size:9px}.tile-num{font-size:7px}.tile-mark{width:18px;height:18px}.proof-item{gap:5px}.proof-icon{width:15px;height:15px}.proof-item b{font-size:8px}.proof-item small{font-size:6px;letter-spacing:.06em}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.tile{animation:none;opacity:1}.art svg .volume,.art svg .volume-light,.art svg .annotation{animation:none;opacity:1}.art svg .trace path,.art svg .fine path,.art svg .accent-line path,.art svg .measure path{animation:none;stroke-dashoffset:0;opacity:1}}
 </style>
 </head>
 <body>
@@ -130,7 +146,33 @@ h1 span{color:var(--lime)}
       <div class="grid">
         <details class="tile">
           <summary>
-            <span class="art"><svg viewBox="0 0 260 142" role="img" aria-label="Изометрический чертёж промышленного здания"><g class="dash"><path d="M30 120h201M55 126h177M68 30v91M218 25v96"/></g><path class="fill" d="M52 94 126 51l82 34-74 44z"/><path class="mainline" d="m52 94 74-43 82 34-74 44zM52 94v15l82 35v-14m74-45v14l-74 45M76 81v39m25-53v42m24-57v57m26 9V62m27 34V73m-76-22v80M58 90 131 48m-48 77 74-43m27 34V84M52 109l82 35 74-45"/><path class="accent" d="M67 91v24m25-38v49m24-61v62m27-45v47m26-54v43"/><path class="thin" d="M43 101v18m-5-15 5-3 5 7m92 28 80-48M134 144l74-45"/><path class="dim" d="M40 130h88m-88-3v6m88-6v6"/><text x="63" y="138">ПРОЛЁТ ПО РАСЧЁТУ</text></svg></span>
+            <span class="art"><svg viewBox="0 0 400 220" role="img" aria-label="Объёмный инженерный чертёж стального каркаса промышленного здания">
+              <path class="ground" d="m29 178 176-102 178 63-178 103z"/>
+              <path class="volume" d="m55 110 85-15 85 55v59l-170-39z"/>
+              <path class="volume-light" d="m225 150 145-82v60l-145 81z"/>
+              <path class="volume" d="m55 110 85-15 145-82-85 15z"/>
+              <path class="volume-light" d="m140 95 85 55 145-82-85-55z"/>
+              <g class="trace">
+                <path pathLength="1" d="m55 170 170 40 145-82-170-40zM55 170v-60l85-15 85 55v60m-170-40 85-15 85 55m-85-55V95m85 55 145-82m-145 82v60m145-142v60m-145 82 145-82"/>
+                <path pathLength="1" d="M55 110 140 95l85 55 145-82m-145 22 145-82m-230 97 85-15 145-82"/>
+                <path pathLength="1" d="M140 95 285 13v15m-145 82V95m85 55v-15m-85 15v-15m-85-40v-15m170 55v-15m85-41v-15"/>
+                <path pathLength="1" d="M91 149V89m36 51V69m37 70V48m36 114v-60m37 70v-60m36 19V49m37 20V28m36 20V7"/>
+                <path pathLength="1" d="m55 110 85 15 85-15m-170 35 85 15 85-15m-170-15 85 15 85-15m-85-50v30m145-82v30m-60-6v30"/>
+              </g>
+              <g class="fine">
+                <path pathLength="1" d="m61 168 27-20m-27 3 27 32m63-87 26 20m-26-5 26-19m-16 73 26-20m-26 3 26 31m59-54 25 16m-25-1 25-17m-15 38 24-14m-24-1 24 16"/>
+                <path pathLength="1" d="m69 111 70-13m-76 24 70-13m92 30 135-77m-140 90 135-77m-88 33 13 8m-4-13 13 8m31-38 13 8m-4-13 13 8"/>
+                <path pathLength="1" d="m75 179 20-12m-16 19 20-12m93 31 20-12m-16 19 20-12m99-58 20-12m-16 19 20-12"/>
+              </g>
+              <g class="accent-line">
+                <path pathLength="1" d="m55 110 85-15 85 55 145-82m-279 92 170 40 145-82"/>
+                <path pathLength="1" d="m140 95 145-82m-60 137v-15m-85-40v-15m-85 61 85-15 85 55"/>
+              </g>
+              <g class="measure">
+                <path pathLength="1" d="M49 193h163m-163-4v8m163-8v8M238 211l140-79m-2-4 4 7m-144 73 4 7M29 111V61m-4 50h8m-8-50h8"/>
+              </g>
+              <g class="annotation"><text x="72" y="207">ФЕРМЫ · КОЛОННЫ · СВЯЗИ</text><text x="302" y="173">КРАН-БАЛКА</text></g>
+            </svg></span>
             <span class="tile-foot"><span><span class="tile-num">01 / </span><span class="tile-title">Здания и ангары</span></span><span class="tile-mark">+</span></span>
           </summary>
           <div class="tile-detail">Каркасы и конструкции для промышленных зданий — по назначению, размерам и условиям площадки.</div>
@@ -138,7 +180,41 @@ h1 span{color:var(--lime)}
 
         <details class="tile" id="projects">
           <summary>
-            <span class="art"><svg viewBox="0 0 260 142" role="img" aria-label="Изометрический чертёж зернового терминала с силосами"><g class="dash"><path d="M20 119h221M37 126h194M68 26v96M210 28v94"/></g><g class="fill"><path d="M46 74 67 62l22 10v39l-22 12-21-10z"/><path d="m91 63 22-13 22 11v49l-22 13-22-11z"/><path d="m137 75 21-12 22 10v39l-22 12-21-11z"/></g><g class="mainline"><path d="m46 74 21-12 22 10m-43 2v39l21 10 22-12V72m-43 41 21-12 22 12m-21-51v61M91 63l22-13 22 11m-44 2v49l22 11 22-13V61m-44 51 22-12 22 12m-22-62v61m-22-49 22 12 22-12m-22 12v25m-67-28 21 12 22-12m-22 12v28m46-26 22 12 21-12m-21 12v24"/><path d="M53 67 112 34l78 38m-12 7 30-18M62 62v-9l51-29 61 30v12M62 53h10m61-18v16m26-3v17"/></g><path class="accent" d="M62 53 113 24l61 30m-54-26v16m70 21 26-15v11m-7-7v25"/><path class="thin" d="m180 89 26-15v27l-26 15m-102-40 10-6m47-21 9-5m-31 76 0 11"/><path class="dim" d="M36 130h150m-150-3v6m150-6v6"/><text x="78" y="138">СИЛОСЫ · ГАЛЕРЕИ · ОПОРЫ</text></svg></span>
+            <span class="art"><svg viewBox="0 0 400 220" role="img" aria-label="Объёмный инженерный чертёж зернового терминала с элеватором и силосами">
+              <path class="ground" d="m24 181 213-123 146 52-210 123z"/>
+              <g class="volume">
+                <path d="M42 91c0-9 42-17 53-10l4 5v65c0 12-48 17-57 7z"/>
+                <path d="M93 103c0-9 41-17 52-10l4 5v62c0 12-47 17-56 7z"/>
+                <path d="M144 115c0-9 40-17 51-10l4 5v59c0 12-46 17-55 7z"/>
+                <path d="M194 127c0-8 38-16 49-10l4 5v55c0 11-44 16-53 7z"/>
+                <path d="m271 90 39-22 42 15v72l-42 23-39-15z"/>
+              </g>
+              <g class="volume-light">
+                <path d="m43 91 27-15 29 10-28 15zM94 103l26-15 29 10-28 15zM145 115l25-15 29 10-27 15zM195 127l24-14 28 9-26 14z"/>
+                <path d="m274 87 36-21 37 13-37 21zM285 68V51l24-14 24 12v16m-20-12 20-12"/>
+              </g>
+              <g class="trace">
+                <path pathLength="1" d="M42 91c0-9 42-17 53-10l4 5v65c0 12-48 17-57 7zM42 91c0 8 47 15 57 0m-57 67c8 10 57 7 57-7m-29-55v60m-13-57v53m27-58v57"/>
+                <path pathLength="1" d="M93 103c0-9 41-17 52-10l4 5v62c0 12-47 17-56 7zM93 103c0 8 46 15 56 0m-56 64c8 10 56 7 56-7m-28-55v60m-13-57v53m27-58v57"/>
+                <path pathLength="1" d="M144 115c0-9 40-17 51-10l4 5v59c0 12-46 17-55 7zM144 115c0 8 45 15 55 0m-55 61c8 10 55 7 55-7m-27-54v59m-13-56v52m26-57v56"/>
+                <path pathLength="1" d="M194 127c0-8 38-16 49-10l4 5v55c0 11-44 16-53 7zM194 127c0 8 43 14 53 0m-53 57c8 9 53 6 53-7m-26-49v55m-13-52v49m26-53v52"/>
+                <path pathLength="1" d="m271 90 39-22 42 15v72l-42 23-39-15zM271 90l39 15 42-22m-42 22v73m-39-88v73m78-80v72m-78-55 39 15 39-22m-78 43 39 15 39-22"/>
+                <path pathLength="1" d="M38 89v-13l37-22 43 14m-43-14v16m40-4 31-18 42 13m-42-13v17m45-6 28-16 42 12m-42-12v17"/>
+              </g>
+              <g class="fine">
+                <path pathLength="1" d="m49 84 4 3m24-9 4 3m15 29 4 3m22-10 4 3m20 22 4 3m21-10 4 3m19 23 4 3m21-10 4 3"/>
+                <path pathLength="1" d="m59 160 4 10m10-11 4 10m-28-15 4 10m55 7 4 10m11-11 4 10m-28-15 4 10m54 7 4 10m10-11 4 10m-27-15 4 10"/>
+                <path pathLength="1" d="M255 182h92m-84 6h78m-111-93 10-6m5 15 10-6m45-36 10-6m-40 99 9 3m15-12 9 3"/>
+              </g>
+              <g class="accent-line">
+                <path pathLength="1" d="m39 76 36-22 43 14m35 6 31-18 42 13m62 18 39-22 42 15"/>
+                <path pathLength="1" d="m248 101 17-10v-17l17-10m50 113 13 5m-21-1v11m-101-51v-30"/>
+              </g>
+              <g class="measure">
+                <path pathLength="1" d="M36 190h208m-208-4v8m208-8v8m25 9 89-50m-3-4 6 7m-92 44 6 7M29 88V57m-4 31h8m-8-31h8"/>
+              </g>
+              <g class="annotation"><text x="42" y="211">СИЛОСЫ · ЭЛЕВАТОР · КОНВЕЙЕРНЫЕ ГАЛЕРЕИ</text><text x="286" y="204">ТЕХНОЛОГИЧЕСКИЕ ОПОРЫ</text></g>
+            </svg></span>
             <span class="tile-foot"><span><span class="tile-num">02 / </span><span class="tile-title">Зерновые комплексы</span></span><span class="tile-mark">+</span></span>
           </summary>
           <div class="tile-detail">Силосы, опоры и металлоконструкции для хранения и перемещения зерна. В портфолио компании — масштабный проект в Новороссийске.</div>
@@ -146,7 +222,32 @@ h1 span{color:var(--lime)}
 
         <details class="tile">
           <summary>
-            <span class="art"><svg viewBox="0 0 260 142" role="img" aria-label="Изометрический чертёж промышленного ограждения"><g class="dash"><path d="M25 119h210M49 128h187M49 33v88M218 36v83"/></g><path class="fill" d="m45 99 112-64 56 27-112 66z"/><path class="mainline" d="m45 99 112-64 56 27-112 66zM45 99v15l56 25 112-65V62m-112 77v-15m-56-25 56 25m-56-10 112-65m-92 74v-29m18 37V87m19 46V76m19 37V65m19 37V54m19 28V43m18 69V63"/><path class="accent" d="M63 89v31m19-42v42m19-54v54m19-65v54m19-65v54m19-64v53m18-44v43"/><path class="thin" d="m45 99-9 5m121-69 8-5m40 30 11-6m-111 86-8 4"/><path class="dim" d="M36 128h64m-64-3v6m64-6v6"/><text x="49" y="138">СЕКЦИИ · УЗЛЫ · ОПОРЫ</text></svg></span>
+            <span class="art"><svg viewBox="0 0 400 220" role="img" aria-label="Объёмный инженерный чертёж промышленного ограждения с калиткой и секциями">
+              <path class="ground" d="m28 174 183-105 164 59-182 105z"/>
+              <path class="volume" d="m55 134 165-95v59L55 193z"/>
+              <path class="volume-light" d="m220 39 133 48v58l-133-47z"/>
+              <g class="trace">
+                <path pathLength="1" d="m55 134 165-95 133 48-165 95zM55 134v59l133 47v-58m0 58 165-95V87"/>
+                <path pathLength="1" d="m55 134 31 11v59l-31-11zm33 12 32 11v59l-32-11zm34 12 33 12v58l-33-12zm35 13 31 11v58l-31-11z"/>
+                <path pathLength="1" d="m220 39 33 12v60l-33-12zm35 13 34 12v60l-34-12zm36 13 31 11v59l-31-11z"/>
+                <path pathLength="1" d="m55 134 165-95m-133 106 165-95m-132 107 165-95m-132 107 165-95"/>
+                <path pathLength="1" d="M71 140v58m33-46v58m34-46v58m34-46v58m66-176v60m35-48v60m35-48v59"/>
+                <path pathLength="1" d="m222 112 32 11v58l-32-11zm35 12 34 12v58l-34-12zm36 13 30 11v57l-30-11z"/>
+              </g>
+              <g class="fine">
+                <path pathLength="1" d="m58 137 27 10m-27 3 27 10m8-20 24 9m-24 3 24 9m10-19 25 9m-25 3 25 9m10-19 23 8m-23 4 23 8"/>
+                <path pathLength="1" d="m223 43 28 10m-28 4 28 10m7-19 30 11m-30 3 30 11m7-19 28 10m-28 4 28 10"/>
+                <path pathLength="1" d="M45 198h24m-24-4v8m24-8v8m306-66 20-11m-20 5 20-11"/>
+              </g>
+              <g class="accent-line">
+                <path pathLength="1" d="m55 134 165-95 133 48m-298 106 133 47 165-95"/>
+                <path pathLength="1" d="m188 191 32-18v-59l-32 18m-103 3 33 12m34 12 35 12"/>
+              </g>
+              <g class="measure">
+                <path pathLength="1" d="M51 209h141m-141-4v8m141-8v8m200-81 27-15m-3-4 6 7m-30 7 6 7M40 133V91m-4 42h8m-8-42h8"/>
+              </g>
+              <g class="annotation"><text x="68" y="218">СЕКЦИИ · СТОЙКИ · КАЛИТКА</text><text x="276" y="186">ЗАДАННЫЙ ШАГ</text></g>
+            </svg></span>
             <span class="tile-foot"><span><span class="tile-num">03 / </span><span class="tile-title">Промышленные ограждения</span></span><span class="tile-mark">+</span></span>
           </summary>
           <div class="tile-detail">Ограждения и секции для производственных площадок — в заданной геометрии и комплектации.</div>
@@ -154,7 +255,35 @@ h1 span{color:var(--lime)}
 
         <details class="tile">
           <summary>
-            <span class="art"><svg viewBox="0 0 260 142" role="img" aria-label="Изометрические чертежи заказных металлоизделий"><g class="dash"><path d="M24 118h216M34 127h202M48 22v103M217 25v100"/></g><g class="fill"><path d="m43 91 42-24 38 18-42 25z"/><path d="m83 102 41-24 44 20-42 25z"/><path d="m137 64 35-20 28 13-35 20z"/><path d="m165 78 35-20v24l-35 20z"/></g><g class="mainline"><path d="m43 91 42-24 38 18-42 25zM43 91v14l38 18v-13m42-25v13l-42 25m0-13 42-25m-32-2v29m16-38v28m-4-37 41-24 44 20-42 25-43-21zM83 102v15l43 21 42-25V98M83 117l43-25m43 25V98m-33-34v14m17-21v14m17-23v14M137 64v17l28 14m35-38v24m-35-8v23m35-39-35 20"/></g><path class="accent" d="M43 91 85 67l38 18m-28 24v27m42-72 35-20 28 13m-35 21v21"/><path class="thin" d="M56 84v11m11-17v12m67-17v12m13-20v12m-61 47 12-7m37 14 18-11"/><path class="dim" d="M41 132h83m-83-3v6m83-6v6M157 111h43m-43-3v6m43-6v6"/><text x="70" y="139">ПО РАЗМЕРАМ И ЧЕРТЕЖАМ</text></svg></span>
+            <span class="art"><svg viewBox="0 0 400 220" role="img" aria-label="Объёмный инженерный чертёж стальной площадки с лестницей и ограждением">
+              <path class="ground" d="m26 171 174-100 171 61-174 101z"/>
+              <path class="volume" d="m58 111 151-87 142 50-151 88z"/>
+              <path class="volume-light" d="m58 111 142 51v50L58 162z"/>
+              <path class="volume" d="m200 162 151-88v48l-151 90z"/>
+              <path class="volume-light" d="m73 132 57 21v16l-57-21zm82 30 40 14v13l-40-15z"/>
+              <g class="trace">
+                <path pathLength="1" d="m58 111 151-87 142 50-151 88zM58 111v51l142 50v-50m0 50 151-90V74"/>
+                <path pathLength="1" d="M92 91v51m35-71v84m35-103v89m34-109v100m36 12V53m38 25v97m37-75v72m35-92v73"/>
+                <path pathLength="1" d="m58 162 142-50 151-38m-293 52 142 51 151-89"/>
+                <path pathLength="1" d="m58 111 31-18 142 51m-142-51v16m142 35 38-22 134 48m-134-48v16m-38 6v50m38-72v50m37-72v50m37-72v50m35-70v50"/>
+                <path pathLength="1" d="m72 148 42 15v-12m-32-24v16m13-11v17m13-12v18m41 9 37 13v-12m-28-26v16m12-12v17m12-13v18"/>
+                <path pathLength="1" d="m116 81 18 7m-18 9 18 7m0-34v22m151 43 26 9m-26 6 26 9m0-39v27"/>
+              </g>
+              <g class="fine">
+                <path pathLength="1" d="m66 109 20-12m-20 19 20-12m123 5 19-11m-19 18 19-11m76-30 18-10m-18 17 18-10"/>
+                <path pathLength="1" d="m208 169 8-5m-8 13 8-5m-8 13 8-5m-8 13 8-5m-8 13 8-5m-8 13 8-5"/>
+                <path pathLength="1" d="m108 99 10 4m-10 4 10 4m-10 4 10 4m-10 4 10 4m-10 4 10 4"/>
+                <path pathLength="1" d="m244 50 18 6m-18 7 18 6m-18 7 18 6m-18 7 18 6"/>
+              </g>
+              <g class="accent-line">
+                <path pathLength="1" d="m58 111 151-87 142 50m-293 88 142 50 151-90"/>
+                <path pathLength="1" d="m116 81 18-10 19 7m-37 3v23m18-33v24m151 19 26-15m-26 41 26-15"/>
+              </g>
+              <g class="measure">
+                <path pathLength="1" d="M55 190h145m-145-4v8m145-8v8m12 18 147-88m-3-4 6 7m-150 81 6 7M46 111V70m-4 41h8m-8-41h8"/>
+              </g>
+              <g class="annotation"><text x="79" y="214">ПЛОЩАДКА · ЛЕСТНИЦА · ПЕРИЛА</text><text x="294" y="174">УЗЕЛ СБОРКИ</text></g>
+            </svg></span>
             <span class="tile-foot"><span><span class="tile-num">04 / </span><span class="tile-title">Металлоизделия на заказ</span></span><span class="tile-mark">+</span></span>
           </summary>
           <div class="tile-detail">Изготовление нестандартных изделий по чертежам, размерам и требованиям к нагрузкам.</div>
